@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #09101d;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Custom subtle constellation line texture matching the reference dark canvas */
+.constellation-bg {
+  background-image:
+    radial-gradient(circle at 12% 24%, rgba(20, 184, 166, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 86% 74%, rgba(139, 92, 246, 0.09) 0%, transparent 42%);
+}
+
+/* Glowing hero profile ring matching the reference screenshot */
+.hero-ring-gradient {
+  background: conic-gradient(
+    from 210deg,
+    #14b8a6,
+    #06b6d4,
+    #3b82f6,
+    #a855f7,
+    #14b8a6
+  );
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
